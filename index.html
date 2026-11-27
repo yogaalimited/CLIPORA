@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020"><title>CLIPORA — Video Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">C</div><div><b>CLIPORA</b><small>VIDEO STUDIO</small></div></div>
+    <nav><div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#studio"><span>◈</span> Clip Studio</a><a class="nav-item" href="#compress"><span>▣</span> Compressor</a><a class="nav-item" href="#resize"><span>◫</span> Video Resizer</a><a class="nav-item" href="#export"><span>↗</span> Export Settings</a>
+      <div class="nav-label">ABOUT</div><a class="nav-item" href="#about"><span>ⓘ</span> Guide & Limitations</a>
+    </nav>
+    <div class="side-note"><span class="pulse"></span><div><b>Local processing</b><small>Videos processed in your browser</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="crumb">Workspace <span>/</span> <b>Clip Studio</b></div><div class="top-right"><span class="local-badge"><i></i> LOCAL MODE</span></div></header>
+    <section class="hero" id="studio"><div class="hero-copy"><div class="eyebrow">YOUR VIDEO, REIMAGINED</div><h1>Turn long videos<br><em>into moments.</em></h1><p>Cut clips, resize, compress, and export — all from your browser.</p></div><div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-icon">▶</div><div class="art-caption">CREATE · CUT · EXPORT</div></div></section>
+    <section class="workspace-grid">
+      <div class="panel upload-panel"><div class="panel-head"><div><div class="step">01 / SOURCE</div><h2>Upload video</h2></div><span class="panel-icon">↑</span></div>
+        <label class="dropzone" id="dropzone"><input type="file" id="videoInput" accept="video/*"><div class="upload-icon">↑</div><b>Drop a video here</b><span>or browse files</span><small>MP4, MOV, WEBM and other browser-supported formats</small></label>
+        <div class="source-info hidden" id="sourceInfo"><video id="videoPreview" controls playsinline></video><div class="file-row"><div><b id="fileName">Video</b><small id="fileMeta"></small></div><button class="ghost small" id="removeVideo">Remove</button></div></div>
+      </div>
+      <div class="panel settings-panel"><div class="panel-head"><div><div class="step">02 / CUT</div><h2>Clip settings</h2></div><span class="panel-icon">✂</span></div>
+        <div class="field"><label>Clip length</label><div class="segmented" id="clipLengths"><button data-value="15">15 sec</button><button data-value="30" class="selected">30 sec</button><button data-value="45">45 sec</button><button data-value="60">60 sec</button></div></div>
+        <div class="field two"><div><label>Start time (seconds)</label><input id="startTime" type="number" min="0" value="0"></div><div><label>End time (seconds)</label><input id="endTime" type="number" min="0" placeholder="Video end"></div></div>
+        <div class="field"><label>Clip mode</label><select id="clipMode"><option value="split">Split selected range into clips</option><option value="single">Export one clip from range</option></select></div>
+        <button class="primary" id="clipBtn" disabled><span>✂</span> Create clips</button><p class="hint">Cuts are based on time intervals. Automatic AI highlight detection is not included in this browser-only build.</p>
+      </div>
+    </section>
+    <section class="panel result-panel"><div class="panel-head"><div><div class="step">03 / RESULTS</div><h2>Your clips</h2></div><button class="ghost" id="clearResults">Clear results</button></div><div id="results" class="results empty"><div class="empty-icon">▱</div><b>No clips yet</b><span>Upload a video and create your first clips.</span></div></section>
+    <section class="tools-grid">
+      <div class="panel tool-panel" id="compress"><div class="panel-head"><div><div class="step">VIDEO TOOL</div><h2>Compress video</h2></div><span class="panel-icon">▣</span></div><p class="tool-desc">Reduce file size with adjustable resolution and quality.</p>
+        <div class="field"><label>Resolution</label><select id="compressRes"><option value="original">Keep original</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></div><div class="field"><label>Quality <span id="qualityLabel">Balanced</span></label><input type="range" id="quality" min="1" max="3" value="2"><div class="range-labels"><span>Smaller file</span><span>Higher quality</span></div></div><button class="primary" id="compressBtn" disabled>Compress & export</button>
+      </div>
+      <div class="panel tool-panel" id="resize"><div class="panel-head"><div><div class="step">VIDEO TOOL</div><h2>Resize video</h2></div><span class="panel-icon">◫</span></div><p class="tool-desc">Prepare your video for social platforms.</p><div class="field"><label>Aspect ratio</label><div class="ratio-grid" id="ratios"><button data-ratio="9:16"><strong>▯</strong><span>9:16</span><small>Shorts / Reels</small></button><button data-ratio="1:1"><strong>□</strong><span>1:1</span><small>Square</small></button><button data-ratio="16:9" class="selected"><strong>▭</strong><span>16:9</span><small>Landscape</small></button></div></div><button class="primary" id="resizeBtn" disabled>Resize & export</button></div>
+    </section>
+    <section class="panel export-panel" id="export"><div class="panel-head"><div><div class="step">GLOBAL OUTPUT</div><h2>Export settings</h2></div><span class="panel-icon">↗</span></div><div class="export-options"><div class="field"><label>Export resolution</label><select id="exportRes"><option value="original">Original resolution</option><option value="1080">1080p Full HD</option><option value="720">720p HD</option><option value="480">480p</option><option value="360">360p</option><option value="2160">4K UHD (upscale)</option><option value="1440">1440p QHD (upscale)</option></select></div><div class="field"><label>Frame rate</label><select id="fps"><option value="source">Keep source</option><option value="24">24 FPS</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select></div><div class="field"><label>Quality preset</label><select id="preset"><option value="balanced">Balanced</option><option value="high">High quality</option><option value="small">Smaller file</option></select></div></div><div class="hint-box">Export choices are applied to new processing jobs. Upscaling cannot restore detail lost in the original footage.</div></section>
+    <section class="panel about-panel" id="about"><div class="panel-head"><div><div class="step">GOOD TO KNOW</div><h2>Browser processing</h2></div></div><p>CLIPORA uses FFmpeg WebAssembly to process videos on your device. Larger files may take time and require substantial RAM. Keep this tab open while processing. The first use downloads the processing engine from a CDN.</p><p>Browser-based build does not include automatic transcription, AI highlight detection, face tracking, or burned-in animated captions. It works without an API key, but performance depends on your device and browser.</p></section>
+    <div class="statusbar" id="statusbar"><div class="status-dot"></div><span id="statusText">Ready when you are.</span><div class="progress-wrap hidden" id="progressWrap"><div id="progress"></div></div></div>
+    <footer>CLIPORA <span>•</span> Video creation, made simple.</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>
